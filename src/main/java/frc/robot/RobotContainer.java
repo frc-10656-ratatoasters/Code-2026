@@ -63,7 +63,7 @@ public class RobotContainer {
     private final Drive drive;
     private final Intake intake;
     private final Climber climber;
-    private final Outtake outtake;
+    //private final Outtake outtake;
 
     private int joysticksCoefficient = 1;
 
@@ -219,8 +219,8 @@ public class RobotContainer {
 
         Shooter shooter = new Shooter();
         Indexer indexer = new Indexer(shooter);
-        
-        NamedCommands.registerCommand("Outtake", outtake.doOuttake());
+        Outtake outtake = new Outtake(shooter, indexer);
+        //NamedCommands.registerCommand("Outtake", outtake.doOuttake());
         
         // Switch to X pattern when X button is pressed
         // DriveController.x().onTrue(Commands.runOnce(drive::stopWithX, drive)); //was

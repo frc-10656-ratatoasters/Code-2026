@@ -30,9 +30,10 @@ public class Indexer extends SubsystemBase{
         IndexMotor.getConfigurator().apply(IndexConfig);
 
         indexing = false;
-        indexSpd = 0.05;
+        indexSpd = 0.5; //0.05
 
         partShooter = partnerShooter;
+    
     }
 
     public InstantCommand toggle() {

@@ -6,6 +6,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import java.util.concurrent.TimeUnit;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -15,37 +16,29 @@ public class Outtake extends SubsystemBase {
     final TalonFX ShootMotor;
     public boolean shooting;
     double shootSpd;
-        */  
-    public Outtake() {
-    Shooter Skooter = new Shooter();
-    Indexer indie = new Indexer(Skooter);
+        */ 
+    private Shooter Skooter;
+    private Indexer Indie;
+        
+    public Outtake(Shooter shooter, Indexer indexer) {
+        Skooter = shooter;
+        Indie = indexer;
     }
 
     public Command doOuttake() {
-    Shooter Skooter = new Shooter();
-    Indexer indie = new Indexer(Skooter);      
-    Skooter.toggle();
-    try {
-        Thread.sleep(1000);
-    } catch (InterruptedException e)
-    {
-        Thread.currentThread().interrupt();
-    }
-    indie.toggle();
-    try {
-        Thread.sleep(5000);
-    } catch (InterruptedException e)
-    {
-        Thread.currentThread().interrupt();
-    }
-    indie.toggle();
-    Skooter.toggle();
 
+        return Commands.sequence(
+            Commands.runOnce(() -> Skooter.toggle()),
+            Commands.waitSeconds(1.0),
 
-       // ShootMotor = new TalonFX(61);
-        //shooting = false;
-        //shootSpd = 0.3;
+            Commands.runOnce(() -> Indie.toggle()),
+            Commands.waitSeconds(5.0),
+
+            Commands.runOnce(() -> Indie.toggle()),
+            Commands.runOnce(() -> Skooter.toggle())
+        );
     }
+
   /*       
 //Spamton mining sim -Snow
 //... -Roman
