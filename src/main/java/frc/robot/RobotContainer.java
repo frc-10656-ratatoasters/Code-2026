@@ -203,7 +203,7 @@ public class RobotContainer {
 
 
         //Setting drive controls
- //       OperatorController.x().onTrue(DriveCommands.newGoToTowerLeftCommand(drive));
+        //OperatorController.x().onTrue(DriveCommands.newGoToTowerLeftCommand(drive));
   //      OperatorController.b().onTrue(DriveCommands.newGoToTowerRightCommand(drive));
         //OperatorController.a().onTrue(arm.toggleJiggleMotor());
         //OperatorController.y().onTrue(climber.ClimbCommand());// includes safe limit
@@ -226,8 +226,8 @@ public class RobotContainer {
         // DriveController.x().onTrue(Commands.runOnce(drive::stopWithX, drive)); //was
         // in the template
         DriveController.y().onTrue(Commands.runOnce(drive::zeroGyro, drive));
-        DriveController.x().onTrue(shooter.toggle());
-        DriveController.b().onTrue(indexer.toggle());
+        OperatorController.x().onTrue(shooter.toggle());
+        OperatorController.b().onTrue(indexer.toggle());
         // Reset gyro to 0° when b button is pressed
         DriveController
                 .b()
