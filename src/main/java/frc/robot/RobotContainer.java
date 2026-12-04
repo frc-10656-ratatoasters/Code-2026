@@ -219,8 +219,8 @@ public class RobotContainer {
         // DriveController.x().onTrue(Commands.runOnce(drive::stopWithX, drive)); //was
         // in the template
         DriveController.y().onTrue(Commands.runOnce(drive::zeroGyro, drive));
-        DriveController.x().onTrue(shooter.toggle());
-        DriveController.b().onTrue(indexer.toggle());
+        OperatorController.x().onTrue(shooter.toggle());
+        OperatorController.b().onTrue(indexer.toggle());
         // Reset gyro to 0° when b button is pressed
         DriveController
                 .b()
