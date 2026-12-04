@@ -18,7 +18,7 @@ public class Shooter extends SubsystemBase {
         ShootMotor = new TalonFX(61);
 
         shooting = false;
-        shootSpd = 0.3;
+        shootSpd = 0.65; //0.3
     }
 //Spamton mining sim -Snow
 //... -Roman
